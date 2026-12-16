@@ -1,11 +1,1 @@
-[
-  {
-    "id": "usr-1",
-    "name": "Ahmed Gomaa",
-    "email": "ahmedbinmohamed24@gmail.com",
-    "password": "scrypt$19f3f8bdd09e83d5ae2a379c148bd4c3$08f0b0e17cb3624f84bf8a4512168e4ea5717fcf87d5689c785c181ee067c3be78df42a228223fd29252045ec2998ad9bdaccdaee3c6a611555e0a1a5e9b9b27",
-    "role": "admin",
-    "avatar": null,
-    "createdAt": "2026-12-15T18:32:12.725Z"
-  }
-]
+[]
