@@ -1,0 +1,391 @@
+/* =========================================================
+ * src/components/AiAssistantDrawer.css
+ * Spacious Luxury Chat UI for the Auren AI Shopping Advisor
+ * Default: Half-screen (~52vw) | Toggleable Fullscreen (100vw)
+ * ========================================================= */
+
+.drawer-panel.ai-chat-panel {
+  display: flex;
+  flex-direction: column;
+  width: clamp(560px, 52vw, 820px);
+  max-width: 100vw;
+  height: 100%;
+  max-height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  transition: width 0.32s var(--ease, cubic-bezier(0.22, 0.61, 0.36, 1));
+}
+
+.drawer-panel.ai-chat-panel.is-fullscreen {
+  width: 100vw;
+  border-inline-start: none;
+}
+
+/* Centers content cleanly when expanded to fullscreen */
+.ai-chat-inner {
+  width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ai-chat-panel.is-fullscreen .ai-chat-inner {
+  max-width: 880px;
+}
+
+/* ---------- Header ---------- */
+.ai-chat-panel .drawer-header {
+  align-items: center;
+  margin-bottom: 0;
+  padding: 1.1rem 1.5rem;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--dark-elevated, #181613) 94%, var(--brass, #c8a97e) 4%);
+}
+
+.ai-chat-title-wrap {
+  min-width: 0;
+}
+
+.ai-chat-panel .drawer-title {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.ai-chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.ai-chat-reset-btn {
+  border: 1px solid var(--border-strong, rgba(243, 237, 228, 0.28));
+  background: transparent;
+  color: var(--cream, #f3ede4);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ai-chat-reset-btn:hover {
+  border-color: var(--brass, #c8a97e);
+  color: var(--brass, #c8a97e);
+  background: color-mix(in srgb, var(--brass, #c8a97e) 12%, transparent);
+}
+
+.ai-chat-expand-btn:hover {
+  transform: scale(1.06);
+}
+
+/* ---------- Messages area ---------- */
+.ai-chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.35rem 1.5rem;
+  scroll-behavior: smooth;
+}
+
+.ai-msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  gap: 0.65rem;
+}
+
+.ai-msg-row.is-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.ai-msg-row.is-assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+  max-width: 92%;
+}
+
+.ai-msg-bubble {
+  padding: 0.85rem 1.15rem;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ai-msg-row.is-user .ai-msg-bubble {
+  background: var(--brass, #c8a97e);
+  color: var(--on-brass, #12100e);
+  border-end-end-radius: 5px;
+  font-weight: 500;
+}
+
+.ai-msg-row.is-assistant .ai-msg-bubble {
+  background: var(--card-bg, #1e1b18);
+  color: var(--cream, #f3ede4);
+  border: 1px solid var(--border-subtle, rgba(243, 237, 228, 0.12));
+  border-end-start-radius: 5px;
+}
+
+.ai-msg-bubble.is-error {
+  border-color: var(--danger, #f0907f);
+  color: var(--danger, #f0907f);
+}
+
+/* ---------- Suggestions ---------- */
+.ai-chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* ---------- Typing indicator ---------- */
+.ai-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.15rem;
+}
+
+.ai-typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brass, #c8a97e);
+  opacity: 0.45;
+  animation: aiDotBounce 1.2s infinite ease-in-out;
+}
+
+.ai-typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ai-typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes aiDotBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* ---------- Product cards inside chat (2-col grid when > 1) ---------- */
+.ai-chat-products {
+  list-style: none;
+  padding: 0;
+  margin: 0.15rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.ai-chat-products.is-multi {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.ai-chat-panel .ai-result {
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ai-chat-panel .ai-result:hover {
+  border-color: color-mix(in srgb, var(--brass, #c8a97e) 55%, transparent);
+  transform: translateY(-2px);
+}
+
+/* ---------- Bottom Dock (Filters + Composer) ---------- */
+.ai-chat-bottom {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-subtle, rgba(243, 237, 228, 0.12));
+  background: var(--dark-elevated, #181613);
+  padding: 0.75rem 1.5rem 1.15rem;
+}
+
+.ai-chat-bottom .ai-chat-inner {
+  gap: 0.65rem;
+}
+
+.ai-chat-filters-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ai-chat-filters-toggle {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  color: var(--cream-soft, rgba(243, 237, 228, 0.72));
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0.15rem 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color 0.2s ease;
+}
+
+.ai-chat-filters-toggle:hover {
+  color: var(--brass, #c8a97e);
+}
+
+.ai-filter-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--brass, #c8a97e);
+  color: var(--on-brass, #12100e);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.ai-chat-filters-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.ai-chat-filters-grid .auren-input {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.88rem;
+  border-radius: 12px;
+}
+
+/* ---------- Unified Auto-Growing Composer Box ---------- */
+.ai-chat-composer {
+  width: 100%;
+}
+
+.ai-chat-composer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--dark, #12100e);
+  border: 1px solid var(--border-strong, rgba(243, 237, 228, 0.24));
+  border-radius: 18px;
+  padding: 0.8rem 1rem 0.65rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ai-chat-composer-box:focus-within {
+  border-color: var(--brass, #c8a97e);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass, #c8a97e) 22%, transparent);
+}
+
+textarea.ai-chat-input {
+  width: 100%;
+  min-height: 54px;
+  max-height: 180px;
+  resize: none;
+  border: none;
+  background: transparent;
+  color: var(--cream, #f3ede4);
+  font-family: inherit;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  padding: 0.1rem 0.15rem;
+  outline: none;
+  overflow-y: auto;
+  box-shadow: none;
+}
+
+textarea.ai-chat-input::placeholder {
+  color: var(--cream-soft, rgba(243, 237, 228, 0.65));
+  opacity: 0.72;
+}
+
+textarea.ai-chat-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-chat-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle, rgba(243, 237, 228, 0.1));
+}
+
+.ai-chat-hint {
+  font-size: 0.74rem;
+  color: var(--cream-soft, rgba(243, 237, 228, 0.65));
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-chat-panel .btn-primary-auren.ai-chat-send-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  min-height: 38px;
+}
+
+/* ---------- Responsive (Tablets & Mobile) ---------- */
+@media (max-width: 991px) {
+  .drawer-panel.ai-chat-panel {
+    width: min(85vw, 620px);
+    padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .drawer-panel.ai-chat-panel {
+    width: 100vw;
+    padding: 0;
+  }
+
+  .ai-chat-expand-btn {
+    display: none;
+  }
+
+  .ai-chat-panel .drawer-header {
+    padding: 0.95rem 1rem;
+  }
+
+  .ai-chat-messages {
+    padding: 1rem;
+  }
+
+  .ai-chat-bottom {
+    padding: 0.65rem 0.95rem 0.95rem;
+  }
+
+  .ai-msg-row,
+  .ai-msg-row.is-assistant {
+    max-width: 96%;
+  }
+
+  .ai-chat-filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-chat-hint {
+    font-size: 0.68rem;
+  }
+}
