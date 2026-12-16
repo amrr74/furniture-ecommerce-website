@@ -1,0 +1,155 @@
+/* =========================================================
+ * src/pages/LoginPage.css
+ * Luxury visual polish for Login, Register & Reset Password
+ * ========================================================= */
+
+.auth-section {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+}
+
+.auth-card {
+  padding: 2.5rem 2.25rem;
+  border-radius: 22px;
+  border: 1px solid rgba(200, 162, 122, 0.16);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: authCardFadeIn 0.35s ease-out;
+}
+
+@keyframes authCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-title {
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.auth-card .form-stack {
+  gap: 1.25rem;
+}
+
+.auth-card .field-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  opacity: 0.9;
+  margin-bottom: 0.45rem;
+}
+
+/* ---------- Inputs with luxury gold focus ---------- */
+.auth-card .auren-input {
+  height: 48px;
+  border-radius: 12px;
+  padding: 0 1rem;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-card .auren-input:focus {
+  outline: none;
+  border-color: var(--accent, #c8a27a);
+  box-shadow: 0 0 0 3px rgba(200, 162, 122, 0.16);
+}
+
+.auth-card .input-with-action .auren-input {
+  padding-inline-end: 6.5rem;
+}
+
+.auth-card .input-action {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.78;
+  text-decoration: none;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.auth-card .input-action:hover {
+  opacity: 1;
+  color: var(--accent, #c8a27a);
+}
+
+/* ---------- Remove underlines & polish link buttons ---------- */
+.auth-card .link-button {
+  text-decoration: none !important;
+  border-bottom: none !important;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--accent, #c8a27a);
+  opacity: 0.88;
+  padding: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.auth-card .link-button:hover:not(:disabled) {
+  text-decoration: none !important;
+  opacity: 1;
+}
+
+.auth-card .link-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- 6-digit OTP input styling ---------- */
+#auth-otp {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.45em;
+  padding-inline-start: 1.45em;
+}
+
+/* ---------- Primary submit button polish ---------- */
+.auth-card .btn-primary-auren {
+  margin-top: 0.35rem;
+  height: 52px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.auth-card .btn-primary-auren:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(200, 162, 122, 0.26);
+  filter: brightness(1.03);
+}
+
+.auth-card .btn-primary-auren:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* ---------- Bottom switch section ---------- */
+.auth-card .auth-switch {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.16);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.auth-card .auth-switch .link-button {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-inline-start: 0.25rem;
+}
+
+@media (max-width: 576px) {
+  .auth-card {
+    padding: 1.85rem 1.35rem;
+    border-radius: 18px;
+  }
+}
