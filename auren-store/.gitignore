@@ -13,8 +13,6 @@ dist-ssr
 
 # Secrets: keep them out of git
 .env
-.env.local
-.env.*.local
 server/.env
 
 # Editor directories and files
